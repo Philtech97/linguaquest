@@ -165,12 +165,17 @@ main { max-width: 900px; margin: 0 auto; padding: 0 16px 60px; }
 .result .big-num { font-size: 3rem; font-weight: 900; color: var(--gold); }
 
 /* ---------- Toast ---------- */
+/* Oben am Bildschirm, damit die Navigation unten nie verdeckt wird; Antippen/Wischen schließt */
 .toast {
-  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(120px);
-  background: var(--gold); color: #2a1f00; padding: 12px 22px; border-radius: 999px;
-  font-weight: 800; transition: transform .4s; z-index: 10; box-shadow: 0 8px 24px rgba(0,0,0,.4);
+  position: fixed; top: calc(10px + env(safe-area-inset-top)); left: 50%;
+  transform: translateX(-50%) translateY(calc(-100% - 40px));
+  width: max-content; max-width: min(92vw, 480px); text-align: center; line-height: 1.35;
+  background: var(--gold); color: #2a1f00; padding: 12px 20px; border-radius: 18px;
+  font-weight: 800; transition: transform .35s, opacity .35s; z-index: 30; box-shadow: 0 8px 24px rgba(0,0,0,.4);
+  cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: none; opacity: 0;
 }
-.toast.show { transform: translateX(-50%) translateY(0); }
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+.toast .toast-hint { display: block; font-size: .7rem; font-weight: 600; opacity: .6; margin-top: 2px; }
 
 @keyframes pop { 0% { transform: scale(.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 .pop { animation: pop .3s ease-out; }
@@ -252,7 +257,6 @@ body { padding-top: env(safe-area-inset-top); -webkit-tap-highlight-color: trans
   .tabs a { display: flex; flex-direction: column; align-items: center; font-size: .72rem; padding: 4px 8px; border-radius: 10px; }
   .tabs a span { font-size: 1.3rem; }
   main { padding-top: 14px; padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
-  .toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
 
   .card { padding: 16px; }
   .goal { flex-direction: column; text-align: center; }

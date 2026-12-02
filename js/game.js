@@ -88,16 +88,45 @@ const Game = (() => {
 })();
 
 // Kurze Einblendung unten am Bildschirm (mehrere werden nacheinander gezeigt)
+// Kurze Meldung oben am Bildschirm. Mehrere werden nacheinander gezeigt.
+// Antippen oder Wegwischen schließt sie sofort; die Anzeigedauer richtet sich nach der Textlänge.
 const toast = (() => {
   const queue = [];
-  let busy = false;
+  let busy = false, timer = null, el = null, startY = null;
+
+  function hide() {
+    if (!busy) return;
+    clearTimeout(timer);
+    el.classList.remove('show');
+    timer = setTimeout(next, 350);
+  }
+
   function next() {
     if (!queue.length) { busy = false; return; }
     busy = true;
-    const el = document.getElementById('toast');
-    el.textContent = queue.shift();
+    const msg = queue.shift();
+    el.innerHTML = '';
+    el.append(msg);
+    const hint = document.createElement('span');
+    hint.className = 'toast-hint';
+    hint.textContent = 'Tippen zum Schließen';
+    if (msg.length > 40) el.append(hint);
     el.classList.add('show');
-    setTimeout(() => { el.classList.remove('show'); setTimeout(next, 400); }, 2200);
+    const duration = Math.min(5000, 1800 + msg.length * 35);
+    timer = setTimeout(hide, duration);
   }
-  return msg => { queue.push(msg); if (!busy) next(); };
+
+  function setup() {
+    el = document.getElementById('toast');
+    el.addEventListener('click', hide);
+    // Wischen (egal in welche Richtung) schließt ebenfalls
+    el.addEventListener('touchstart', e => { startY = e.touches[0].clientY; }, { passive: true });
+    el.addEventListener('touchmove', e => { if (startY !== null && Math.abs(e.touches[0].clientY - startY) > 10) { startY = null; hide(); } }, { passive: true });
+  }
+
+  return msg => {
+    if (!el) setup();
+    queue.push(String(msg));
+    if (!busy) next();
+  };
 })();
