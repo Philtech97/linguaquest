@@ -10,6 +10,7 @@
   --danger: #ff5c7a;
   --new: #5b6496;
   --learning: #ffb347;
+  --solid: #4fb3ff;
   --mastered: #22d3a6;
   --radius: 16px;
 }
@@ -332,3 +333,8 @@ body { padding-top: env(safe-area-inset-top); -webkit-tap-highlight-color: trans
 .placement-table td { text-align: center; }
 .placement-table td:first-child { width: auto; text-align: left; }
 .placement-table td:last-child { width: auto; text-align: right; }
+
+/* ---------- Lernstufe „Fast sicher“ ---------- */
+.status.solid { background: var(--solid); color: #04223a; }
+.stack .solid { background: var(--solid); }
+.legend-hint { opacity: .65; font-size: .8em; }

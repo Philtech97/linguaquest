@@ -42,11 +42,17 @@ const SRS = (() => {
       .map(w => ({ ...w, card: cards[w.id] || null }));
   }
 
-  // Status eines Wortes für die Anzeige
+  // Status eines Wortes für die Anzeige:
+  //   new      – noch nie geübt
+  //   hard     – zuletzt falsch beantwortet
+  //   learning – 1× richtig (Box 1–2)
+  //   solid    – 2× an verschiedenen Tagen richtig (Box 3)
+  //   mastered – 3× oder öfter richtig (ab Box 4)
   function status(card) {
     if (!card) return 'new';
     if (card.lastWrong) return 'hard';
     if (card.box >= MASTERED_BOX) return 'mastered';
+    if (card.box === MASTERED_BOX - 1) return 'solid';
     return 'learning';
   }
 
@@ -55,7 +61,7 @@ const SRS = (() => {
   // Zusammenfassung: wie viel kann ich, wie viel nicht?
   function summary(lang, level = null) {
     const list = words(lang, level);
-    const s = { total: list.length, new: 0, learning: 0, hard: 0, mastered: 0, due: 0 };
+    const s = { total: list.length, new: 0, learning: 0, solid: 0, hard: 0, mastered: 0, due: 0 };
     for (const w of list) {
       s[status(w.card)]++;
       if (isDue(w.card)) s.due++;
@@ -155,3 +161,22 @@ const SRS = (() => {
 // Beispielsatz: [Wort] fett darstellen bzw. für die Sprachausgabe säubern
 const exampleHtml = ex => ex.replace(/\[([^\]]+)\]/, '<b>$1</b>');
 const exampleText = ex => ex.replace(/[\[\]]/g, '');
+
+// Fortschrittsbalken mit allen Lernstufen (für Vokabeln und Verben)
+//   s: Zusammenfassung mit total/new/hard/learning/solid/mastered
+//   unit: z. B. "Wörter" oder "Verben" (nur für die Erklärung)
+const STAGES = [
+  { key: 'mastered', label: 'Kann ich', color: 'var(--mastered)', hint: '3×+ richtig' },
+  { key: 'solid', label: 'Fast sicher', color: 'var(--solid)', hint: '2× richtig' },
+  { key: 'learning', label: 'Am Lernen', color: 'var(--learning)', hint: '1× richtig' },
+  { key: 'hard', label: 'Üben!', color: 'var(--danger)', hint: 'zuletzt falsch' },
+  { key: 'new', label: 'Neu', color: 'var(--new)', hint: 'noch nicht geübt' },
+];
+function stageBar(s, withLegend = true, withHints = false) {
+  const p = n => (s.total ? ((n || 0) / s.total) * 100 : 0);
+  const bar = `<div class="stack">${STAGES.filter(x => x.key !== 'new')
+    .map(x => `<div style="width:${p(s[x.key])}%; background:${x.color}"></div>`).join('')}</div>`;
+  if (!withLegend) return bar;
+  return bar + `<div class="legend">${STAGES.map(x =>
+    `<span><i class="dot" style="background:${x.color}"></i>${x.label}: <b>${s[x.key] || 0}</b>${withHints ? ` <span class="legend-hint">(${x.hint})</span>` : ''}</span>`).join('')}</div>`;
+}

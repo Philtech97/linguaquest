@@ -16,25 +16,9 @@ const App = (() => {
   }
 
   // ---------- Bausteine ----------
-  function progressStack(sum, withLegend = true) {
-    const p = n => (sum.total ? (n / sum.total) * 100 : 0);
-    const bar = `
-      <div class="stack">
-        <div class="mastered" style="width:${p(sum.mastered)}%"></div>
-        <div class="learning" style="width:${p(sum.learning)}%"></div>
-        <div class="hard" style="width:${p(sum.hard)}%"></div>
-      </div>`;
-    if (!withLegend) return bar;
-    return bar + `
-      <div class="legend">
-        <span><i class="dot" style="background:var(--mastered)"></i>Kann ich: ${sum.mastered}</span>
-        <span><i class="dot" style="background:var(--learning)"></i>Am Lernen: ${sum.learning}</span>
-        <span><i class="dot" style="background:var(--danger)"></i>Noch nicht sicher: ${sum.hard}</span>
-        <span><i class="dot" style="background:var(--new)"></i>Neu: ${sum.new}</span>
-      </div>`;
-  }
+  const progressStack = (sum, withLegend = true, withHints = false) => stageBar(sum, withLegend, withHints);
 
-  const statusLabel = { new: 'Neu', learning: 'Lernend', mastered: 'Kann ich', hard: 'Üben!' };
+  const statusLabel = { new: 'Neu', learning: 'Am Lernen', solid: 'Fast sicher', mastered: 'Kann ich', hard: 'Üben!' };
   const flag = l => (l === 'en' ? '🇬🇧' : '🇮🇹');
 
   // Hinweis, die App auf dem iPhone zum Home-Bildschirm hinzuzufügen
@@ -79,7 +63,7 @@ const App = (() => {
 
       <div class="card">
         <h3>${flag(lang())} Dein ${langName(lang())}-Wortschatz ${placed ? `<span class="status learning">Start: ${placed}</span>` : ''}</h3>
-        ${progressStack(sum)}
+        ${progressStack(sum, true, true)}
         <p class="muted">${sum.mastered} von ${sum.total} Wörtern sicher gelernt (${sum.total ? Math.round(sum.mastered / sum.total * 100) : 0} %).</p>
       </div>
 
@@ -88,7 +72,7 @@ const App = (() => {
         return `<div class="card level-tile" id="verbsCard">
           <h3>🔤 Konjugation ${c.due ? `<span class="status hard">${c.due} fällig</span>` : ''}</h3>
           <div class="stack"><div class="mastered" style="width:${c.total ? c.mastered / c.total * 100 : 0}%"></div>
-            <div class="learning" style="width:${c.total ? (c.learning + c.hard) / c.total * 100 : 0}%"></div></div>
+            <div class="solid" style="width:${c.total ? c.solid / c.total * 100 : 0}%"></div><div class="learning" style="width:${c.total ? (c.learning + c.hard) / c.total * 100 : 0}%"></div></div>
           <p class="muted">${c.mastered} von ${c.total} Verbformen sicher – tippe hier zum Üben.</p>
         </div>`;
       })()}
@@ -129,7 +113,7 @@ const App = (() => {
           ${SRS.LEVELS.map(lv => `<button class="btn ${lv === selectedLevel ? '' : 'secondary'}" data-lv="${lv}">${lv}</button>`).join('')}
         </div>
         <h2>Niveau ${selectedLevel}</h2>
-        ${progressStack(sum)}
+        ${progressStack(sum, true, true)}
         <button class="btn big" id="learnLevel" style="margin-top:16px">▶ ${selectedLevel} trainieren</button>
       </div>
       <div class="card">

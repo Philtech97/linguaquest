@@ -72,7 +72,7 @@ const Conj = (() => {
 
   // ---------- Fortschritt ----------
   function summary(lang, tense, verbs = null) {
-    const s = { total: 0, new: 0, learning: 0, hard: 0, mastered: 0, due: 0, seen: 0 };
+    const s = { total: 0, new: 0, learning: 0, solid: 0, hard: 0, mastered: 0, due: 0, seen: 0 };
     for (const v of verbs || verbsFor(lang, tense)) {
       const c = card(lang, v, tense);
       s.total++;
@@ -83,7 +83,7 @@ const Conj = (() => {
     return s;
   }
   function totalSummary(lang) {
-    const s = { total: 0, new: 0, learning: 0, hard: 0, mastered: 0, due: 0 };
+    const s = { total: 0, new: 0, learning: 0, solid: 0, hard: 0, mastered: 0, due: 0 };
     for (const t of TENSES[lang]) { const x = summary(lang, t.id); for (const k in s) s[k] += x[k]; }
     return s;
   }
@@ -118,16 +118,7 @@ const Conj = (() => {
       </div>`;
   }
 
-  function progressBar(s, legend = true) {
-    const p = n => (s.total ? (n / s.total) * 100 : 0);
-    return `<div class="stack"><div class="mastered" style="width:${p(s.mastered)}%"></div>
-      <div class="learning" style="width:${p(s.learning)}%"></div><div class="hard" style="width:${p(s.hard)}%"></div></div>
-      ${legend ? `<div class="legend">
-        <span><i class="dot" style="background:var(--mastered)"></i>Sicher: ${s.mastered}</span>
-        <span><i class="dot" style="background:var(--learning)"></i>Am Lernen: ${s.learning}</span>
-        <span><i class="dot" style="background:var(--danger)"></i>Üben: ${s.hard}</span>
-        <span><i class="dot" style="background:var(--new)"></i>Neu: ${s.new}</span></div>` : ''}`;
-  }
+  const progressBar = (s, legend = true) => stageBar(s, legend);
 
   function bindList(lang) {
     document.querySelectorAll('[data-tense]').forEach(el => el.onclick = () => start(lang, el.dataset.tense));

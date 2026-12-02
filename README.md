@@ -43,7 +43,8 @@ Je besser ein Wort sitzt, desto schwerer die Aufgabe:
 
 - Richtig → eine Box höher, die Pause bis zur nächsten Abfrage wächst (1, 2, 4, 8, 16, 32 Tage).
 - Falsch → zurück in Box 1, kommt in derselben Runde nochmal und am nächsten Tag wieder.
-- Ab Box 4 gilt ein Wort als „Kann ich".
+- Lernstufen: Neu · Üben! (zuletzt falsch) · Am Lernen (1× richtig) · Fast sicher (2× an verschiedenen
+  Tagen richtig, Box 3) · Kann ich (ab Box 4).
 - Einstufungstest: Wörter aus bestandenen Niveaus werden als „wahrscheinlich bekannt" markiert und
   über 30 Tage verteilt kurz zur Bestätigung abgefragt.
 
