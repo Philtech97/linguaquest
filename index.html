@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>LinguaQuest – Englisch & Italienisch</title>
+
+  <!-- iPhone-App (PWA) -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0f1226" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="LinguaQuest" />
+  <link rel="apple-touch-icon" href="icons/icon-180.png" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🗺️ LinguaQuest</div>
+    <div class="lang-switch" id="langSwitch">
+      <button data-lang="en">🇬🇧 Englisch</button>
+      <button data-lang="it">🇮🇹 Italienisch</button>
+    </div>
+    <div class="stats">
+      <span class="pill" title="Tage in Folge">🔥 <b id="streak">0</b></span>
+      <span class="pill" title="Erfahrungspunkte">⭐ <b id="xp">0</b> XP</span>
+      <span class="pill level" title="Dein Level">Lv <b id="level">1</b></span>
+    </div>
+  </header>
+
+  <div class="level-bar" title="Fortschritt zum nächsten Level"><div id="levelFill"></div></div>
+
+  <nav class="tabs">
+    <a href="#home" data-view="home"><span>🏠</span> Start</a>
+    <a href="#vocab" data-view="vocab"><span>📚</span> Vokabeln</a>
+    <a href="#verbs" data-view="verbs"><span>🔤</span> Verben</a>
+    <a href="#grammar" data-view="grammar"><span>📐</span> Grammatik</a>
+    <a href="#stats" data-view="stats"><span>🏆</span> Erfolge</a>
+  </nav>
+
+  <main id="app"></main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/data/words-a1.js"></script>
+  <script src="js/data/words-a1-2.js"></script>
+  <script src="js/data/words-a1-3.js"></script>
+  <script src="js/data/words-a1-4.js"></script>
+  <script src="js/data/words-a2.js"></script>
+  <script src="js/data/words-a2-2.js"></script>
+  <script src="js/data/words-a2-3.js"></script>
+  <script src="js/data/words-a2-4.js"></script>
+  <script src="js/data/words-a2-5.js"></script>
+  <script src="js/data/words-b1.js"></script>
+  <script src="js/data/words-b1-2.js"></script>
+  <script src="js/data/words-b1-3.js"></script>
+  <script src="js/data/words-b1-4.js"></script>
+  <script src="js/data/words-b1-5.js"></script>
+  <script src="js/data/words-b1-6.js"></script>
+  <script src="js/data/words-b1-7.js"></script>
+  <script src="js/data/words-b1-8.js"></script>
+  <script src="js/data/words-b2.js"></script>
+  <script src="js/data/words-b2-2.js"></script>
+  <script src="js/data/words-b2-3.js"></script>
+  <script src="js/data/words-b2-4.js"></script>
+  <script src="js/data/words-b2-5.js"></script>
+  <script src="js/data/words-b2-6.js"></script>
+  <script src="js/data/words-b2-7.js"></script>
+  <script src="js/data/words-b2-8.js"></script>
+  <script src="js/data/words-b2-9.js"></script>
+  <script src="js/data/verbs-it.js"></script>
+  <script src="js/data/verbs-en.js"></script>
+  <script src="js/data/grammar-en.js"></script>
+  <script src="js/data/grammar-it.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/srs.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/conjugate.js"></script>
+  <script src="js/conjugation.js"></script>
+  <script src="js/trainer.js"></script>
+  <script src="js/grammar.js"></script>
+  <script src="js/placement.js"></script>
+  <script src="js/path.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
