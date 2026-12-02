@@ -21,9 +21,10 @@ const Trainer = (() => {
       ids: opts.words || null,
     });
     if (!queue.length) {
-      toast('✅ Nichts fällig – komm später wieder oder wähle ein anderes Niveau!');
+      toast('Hier gibt es noch keine Wörter zum Üben.');
       return false;
     }
+    if (queue.early) toast('✅ Heute ist nichts fällig – du übst freiwillig die Wörter, die als Nächstes drankommen.');
     s = {
       lang, level, queue, opts,
       total: queue.length, done: 0,

@@ -205,6 +205,7 @@ const App = (() => {
           <label class="btn secondary file-btn">Sicherung laden<input type="file" id="importFile" accept="application/json,.json" hidden /></label>
         </div>
         <p style="margin-top:20px"><button class="link-btn danger" id="resetBtn">Fortschritt komplett zurücksetzen</button></p>
+        <p class="muted small">Version ${Updater.version() || '–'} · Updates werden automatisch geladen.</p>
       </div>`;
   }
 
@@ -246,6 +247,7 @@ const App = (() => {
     bind();
     document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('active', a.dataset.view === (name === 'path' ? 'home' : name)));
     updateHeader();
+    Updater.applyIfIdle(); // wartendes Update einspielen, sobald keine Übung mehr läuft
   }
 
   // Zu einer Seite wechseln (rendert auch neu, wenn man schon dort ist)
@@ -276,7 +278,44 @@ const App = (() => {
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('sw.js').catch(() => {});
     }
+    Updater.start();
   }
+
+  // ---------- Automatische Updates ----------
+  // Beim Start und jedes Mal, wenn die App wieder in den Vordergrund kommt, wird version.json geprüft.
+  // Gibt es eine neue Version, lädt die App neu – aber nie mitten in einer Übung.
+  const Updater = (() => {
+    let loaded = null, pending = false;
+    const fetchVersion = async () => {
+      try {
+        const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
+        return (await r.json()).version;
+      } catch { return null; } // offline: einfach weiter
+    };
+    const inSession = () => !!document.querySelector('.session-head, .result');
+    async function check() {
+      const v = await fetchVersion();
+      if (!v) return;
+      if (!loaded) { loaded = v; return; }
+      if (v !== loaded) { pending = true; applyIfIdle(); }
+    }
+    function applyIfIdle() {
+      if (!pending || inSession()) return;
+      pending = false;
+      toast('🔄 Neue Version – wird geladen …');
+      setTimeout(async () => {
+        try { const reg = await navigator.serviceWorker.getRegistration(); if (reg) await reg.update(); } catch {}
+        location.reload();
+      }, 1200);
+    }
+    function start() {
+      if (!location.protocol.startsWith('http')) return;
+      check();
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+      setInterval(check, 30 * 60 * 1000);
+    }
+    return { start, applyIfIdle, version: () => loaded };
+  })();
 
   return { init, route, go, updateHeader };
 })();

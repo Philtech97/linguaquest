@@ -79,3 +79,9 @@ und auf ein anderes Gerät übertragen.
 
 iPhone: Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Englisch/Italienisch →
 eine „Erweitert"/„Premium"-Stimme laden. Die App nimmt automatisch die beste verfügbare Stimme.
+
+## Updates
+
+Die App prüft beim Start und jedes Mal, wenn sie wieder geöffnet wird, die Datei `version.json`.
+Ist dort eine neue Versionsnummer eingetragen, lädt sie sich automatisch neu – aber nie mitten in
+einer Übung, sondern erst danach. **Bei jeder Veröffentlichung `version.json` hochzählen.**

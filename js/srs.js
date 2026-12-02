@@ -72,6 +72,13 @@ const SRS = (() => {
     const isNew = !cards[wordId];
     const c = cards[wordId] || { box: 0, due: 0, correct: 0, wrong: 0, lastWrong: false };
 
+    // Vorgezogen geübt (noch nicht fällig) und richtig: zählt, verändert aber den Plan nicht
+    if (correct && !isNew && !retry && c.due > Date.now()) {
+      c.correct++;
+      Storage.save();
+      return c;
+    }
+
     if (correct && retry) {
       // Nach einem Fehler richtig: bleibt in Box 1, kommt morgen wieder, gilt noch als unsicher
       c.box = 1;
@@ -120,8 +127,16 @@ const SRS = (() => {
     const session = due.slice(0, size);
     const newSlots = Math.min(newCount, size - session.length);
     session.push(...fresh.slice(0, Math.max(0, newSlots)));
-    // Lernpfad-Paket schon gelernt und nichts fällig: freiwillig wiederholen
-    if (ids && !session.length) return shuffle(list).slice(0, 10);
+    // Nichts fällig und nichts Neues mehr: trotzdem üben lassen –
+    // die Wörter, die als Nächstes drankämen (bzw. die schwächsten), werden vorgezogen
+    if (!session.length) {
+      const early = list.filter(w => w.card)
+        .sort((a, b) => (a.card.box - b.card.box) || (a.card.due - b.card.due))
+        .slice(0, Math.min(10, size));
+      const res = shuffle(early);
+      res.early = true;
+      return res;
+    }
     return shuffle(session);
   }
 

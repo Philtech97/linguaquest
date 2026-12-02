@@ -325,3 +325,6 @@ body { padding-top: env(safe-area-inset-top); -webkit-tap-highlight-color: trans
 .path-node.open { border-color: var(--accent); }
 .path-node.locked { opacity: .4; cursor: not-allowed; }
 .path-node:not([disabled]):hover { border-color: var(--accent); }
+.placement-table td { text-align: center; }
+.placement-table td:first-child { width: auto; text-align: left; }
+.placement-table td:last-child { width: auto; text-align: right; }
