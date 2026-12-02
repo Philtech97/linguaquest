@@ -63,6 +63,29 @@
     ],
   },
   {
+    id: 'possessivi', level: 'A1', title: 'Possessivpronomen (il mio, la mia …)',
+    explain: `<p>Im Italienischen steht vor dem Possessivpronomen meist der <b>Artikel</b>: <i><b>il</b> mio libro, <b>la</b> mia casa</i>.</p>
+      <table class="conj">
+      <tr><th></th><th>m. Sg.</th><th>w. Sg.</th><th>m. Pl.</th><th>w. Pl.</th></tr>
+      <tr><td>mein</td><td>il mio</td><td>la mia</td><td>i miei</td><td>le mie</td></tr>
+      <tr><td>dein</td><td>il tuo</td><td>la tua</td><td>i tuoi</td><td>le tue</td></tr>
+      <tr><td>sein/ihr/Ihr</td><td>il suo</td><td>la sua</td><td>i suoi</td><td>le sue</td></tr>
+      <tr><td>unser</td><td>il nostro</td><td>la nostra</td><td>i nostri</td><td>le nostre</td></tr>
+      <tr><td>euer</td><td>il vostro</td><td>la vostra</td><td>i vostri</td><td>le vostre</td></tr>
+      <tr><td>ihr (Pl.)</td><td>il loro</td><td>la loro</td><td>i loro</td><td>le loro</td></tr></table>
+      <p>⚠️ Die Form richtet sich nach dem <b>Besitz</b>, nicht nach dem Besitzer: <i>Marco e <b>la sua</b> macchina</i> (sein Auto).</p>
+      <p>Ausnahme: <b>Familie im Singular ohne Artikel</b>: <i>mia madre, mio fratello</i> – aber <i>i miei fratelli, la loro madre</i>.</p>`,
+    exercises: [
+      ['___ casa è grande.', ['La mia', 'Il mio', 'Mia'], 'Mein Haus ist groß.'],
+      ['Dove sono ___ chiavi?', ['le mie', 'i miei', 'mie'], 'Wo sind meine Schlüssel?'],
+      ['___ madre è insegnante.', ['Mia', 'La mia', 'Il mio'], 'Meine Mutter ist Lehrerin.'],
+      ['Marco ama ___ macchina.', ['la sua', 'il suo', 'sua'], 'Marco liebt sein Auto.'],
+      ['Questi sono ___ amici.', ['i nostri', 'le nostre', 'nostri'], 'Das sind unsere Freunde.'],
+      ['Anna e Paolo vendono ___ casa.', ['la loro', 'la sua', 'loro'], 'Anna und Paolo verkaufen ihr Haus.'],
+      ['Come si chiama ___ fratello?', ['tuo', 'il tuo', 'tua'], 'Wie heißt dein Bruder?'],
+    ],
+  },
+  {
     id: 'passato-prossimo', level: 'A2', title: 'Passato prossimo',
     explain: `<p><b>avere</b> oder <b>essere</b> + Partizip: <i>ho mangiato</i>, <i>sono andato</i>.</p>
       <p>Partizip: -are → <b>-ato</b>, -ere → <b>-uto</b>, -ire → <b>-ito</b>.<br>
@@ -96,6 +119,49 @@
       ['Il colore ___ macchina è rosso.', ['della', 'di la', 'dalla'], 'Die Farbe des Autos ist rot.'],
       ['Andiamo ___ mare.', ['al', 'nel', 'sul'], 'Wir fahren ans Meer.'],
       ['Il gatto dorme ___ letto.', ['sul', 'sullo', 'sulla'], 'Die Katze schläft auf dem Bett.'],
+    ],
+  },
+  {
+    id: 'pronomi', level: 'A2', title: 'Objektpronomen (lo, la, gli, le …)',
+    explain: `<table class="conj">
+      <tr><th></th><th>direkt (wen? was?)</th><th>indirekt (wem?)</th></tr>
+      <tr><td>mich / mir</td><td>mi</td><td>mi</td></tr>
+      <tr><td>dich / dir</td><td>ti</td><td>ti</td></tr>
+      <tr><td>ihn, es / ihm</td><td><b>lo</b></td><td><b>gli</b></td></tr>
+      <tr><td>sie, es / ihr</td><td><b>la</b></td><td><b>le</b></td></tr>
+      <tr><td>uns</td><td>ci</td><td>ci</td></tr>
+      <tr><td>euch</td><td>vi</td><td>vi</td></tr>
+      <tr><td>sie (Pl.) / ihnen</td><td><b>li</b> (m.) · <b>le</b> (w.)</td><td><b>gli</b></td></tr></table>
+      <p><b>Stellung:</b> vor dem Verb (<i><b>Lo</b> compro.</i>) – beim Infinitiv hinten angehängt (<i>Voglio comprar<b>lo</b>.</i>).</p>
+      <p><b>Passato prossimo:</b> Bei lo/la/li/le passt sich das Partizip an: <i>Ho visto Anna → <b>L'</b>ho vist<b>a</b>.</i></p>
+      <p><b>Kombiniert</b> (mir es, ihm es): <i>me lo, te lo, glielo</i> – <i>Te lo do.</i> (Ich gebe es dir.)</p>`,
+    exercises: [
+      ['Conosci Marco? – Sì, ___ conosco bene.', ['lo', 'gli', 'la'], 'Kennst du Marco? – Ja, ich kenne ihn gut.'],
+      ['Vedi Anna stasera? – Sì, ___ vedo alle otto.', ['la', 'le', 'lo'], 'Siehst du Anna heute Abend? – Ja, ich sehe sie um acht.'],
+      ['Telefoni a Paolo? – Sì, ___ telefono domani.', ['gli', 'lo', 'le'], 'Rufst du Paolo an? – Ja, ich rufe ihn morgen an.'],
+      ['Scrivi alla nonna? – Sì, ___ scrivo una lettera.', ['le', 'la', 'gli'], 'Schreibst du der Oma? – Ja, ich schreibe ihr einen Brief.'],
+      ['Hai comprato le mele? – Sì, ___ ho comprate.', ['le', 'li', 'la'], 'Hast du die Äpfel gekauft? – Ja, ich habe sie gekauft.'],
+      ['Mi dai il libro? – Sì, te ___ do subito.', ['lo', 'la', 'gli'], 'Gibst du mir das Buch? – Ja, ich gebe es dir sofort.'],
+      ['Dove sono i bambini? Non ___ vedo.', ['li', 'le', 'gli'], 'Wo sind die Kinder? Ich sehe sie nicht.'],
+      ['La macchina è bella. Voglio ___.', ['comprarla', 'comprarlo', 'la comprare'], 'Das Auto ist schön. Ich will es kaufen.'],
+    ],
+  },
+  {
+    id: 'comparativi', level: 'A2', title: 'Steigerung: più, meno, il più …',
+    explain: `<p><b>Vergleich:</b> <i>più … di</i> / <i>meno … di</i> – <i>Roma è <b>più</b> grande <b>di</b> Firenze.</i></p>
+      <p><b>più … che</b>, wenn zwei Adjektive, Verben oder Ausdrücke mit Präposition verglichen werden:
+        <i>Mi piace più leggere <b>che</b> guardare la TV.</i></p>
+      <p><b>Gleich:</b> <i>(tanto) … quanto</i> – <i>Marco è alto <b>quanto</b> suo fratello.</i></p>
+      <p><b>Superlativ:</b> <i>il/la più … (di)</i> – <i>la città <b>più</b> bella <b>d'</b>Italia</i>. <b>Sehr:</b> <i>-issimo</i> – <i>bellissimo</i>.</p>
+      <p><b>Unregelmäßig:</b> buono → <b>migliore</b>, cattivo → <b>peggiore</b>, bene → <b>meglio</b>, male → <b>peggio</b>.</p>`,
+    exercises: [
+      ['Roma è più grande ___ Firenze.', ['di', 'che', 'come'], 'Rom ist größer als Florenz.'],
+      ['Oggi sto ___ di ieri.', ['meglio', 'migliore', 'più bene'], 'Heute geht es mir besser als gestern.'],
+      ['Mi piace più leggere ___ guardare la TV.', ['che', 'di', 'come'], 'Ich lese lieber, als fernzusehen.'],
+      ['È la città più bella ___ mondo.', ['del', 'di', 'che'], 'Es ist die schönste Stadt der Welt.'],
+      ['Marco è alto ___ suo fratello.', ['quanto', 'di', 'che'], 'Marco ist so groß wie sein Bruder.'],
+      ['Il film era ___!', ['bellissimo', 'più bello', 'molto bellissimo'], 'Der Film war wunderschön!'],
+      ['Questa pizza è ___ di quella di ieri.', ['peggiore', 'più peggio', 'peggio'], 'Diese Pizza ist schlechter als die von gestern.'],
     ],
   },
   {
@@ -156,6 +222,23 @@
       ['Tu ___ tempo stasera?', ['avrai', 'averai', 'avevi'], 'Wirst du heute Abend Zeit haben?'],
       ['Loro ___ domani mattina.', ['partiranno', 'partirebbero', 'partivano'], 'Sie werden morgen früh abreisen.'],
       ['Vi ___ appena possibile.', ['scriverò', 'scrivrò', 'scrivevo'], 'Ich werde euch so bald wie möglich schreiben.'],
+    ],
+  },
+  {
+    id: 'ci-ne', level: 'B1', title: 'Die kleinen Wörter ci und ne',
+    explain: `<p><b>ci</b> = dort / dorthin (ersetzt einen Ort): <i>Vai a Roma? – Sì, <b>ci</b> vado domani.</i><br>
+        auch „daran, darüber": <i><b>Ci</b> penso io.</i> – Ich kümmere mich darum.</p>
+      <p><b>ne</b> = davon (bei Mengen) / darüber: <i>Quante mele vuoi? – <b>Ne</b> voglio tre.</i> · <i>Che <b>ne</b> pensi?</i> – Was hältst du davon?</p>
+      <p>Feste Ausdrücke: <b>c'è / ci sono</b> (es gibt) · <b>ci vuole / ci vogliono</b> (man braucht) · <b>non ne posso più</b> (ich kann nicht mehr)</p>
+      <p>Wie die anderen Pronomen stehen ci/ne <b>vor dem Verb</b>.</p>`,
+    exercises: [
+      ['Vai spesso al cinema? – Sì, ___ vado ogni settimana.', ['ci', 'ne', 'lo'], 'Gehst du oft ins Kino? – Ja, ich gehe jede Woche hin.'],
+      ['Quanti caffè bevi? – ___ bevo tre al giorno.', ['Ne', 'Ci', 'Li'], 'Wie viele Kaffee trinkst du? – Ich trinke drei am Tag.'],
+      ['Che ___ pensi del nuovo film?', ['ne', 'ci', 'lo'], 'Was hältst du von dem neuen Film?'],
+      ['Per andare a Milano ___ vogliono due ore.', ['ci', 'ne', 'si'], 'Nach Mailand braucht man zwei Stunden.'],
+      ['Hai dei fratelli? – Sì, ___ ho due.', ['ne', 'li', 'ci'], 'Hast du Geschwister? – Ja, ich habe zwei.'],
+      ['Sei mai stato a Napoli? – No, non ___ sono mai stato.', ['ci', 'ne', 'lo'], 'Warst du schon einmal in Neapel? – Nein, ich war noch nie dort.'],
+      ['Basta, non ___ posso più!', ['ne', 'ci', 'lo'], 'Schluss, ich kann nicht mehr!'],
     ],
   },
   {

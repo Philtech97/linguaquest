@@ -21,6 +21,7 @@ const Speech = (() => {
 
   function speak(text, lang) {
     if (!('speechSynthesis' in window)) return;
+    playToken++; // laufende Text-Wiedergabe (speakAll) beenden
     speechSynthesis.cancel();
     // "the gift / the present" -> beide Varianten mit kurzer Pause vorlesen
     const u = new SpeechSynthesisUtterance(text.replace(/\s*\/\s*/g, ', '));
@@ -29,6 +30,39 @@ const Speech = (() => {
     u.lang = v ? v.lang : LOCALES[lang][0];
     u.rate = 0.9;
     speechSynthesis.speak(u);
+  }
+
+  // ---------- Mehrere Sätze nacheinander (Hörtexte, Dialoge) ----------
+  // items: [{ text, speaker }]. Verschiedene Sprecher bekommen – wenn vorhanden – verschiedene Stimmen,
+  // sonst eine etwas andere Tonhöhe. Gibt eine Stopp-Funktion zurück.
+  let playToken = 0;
+  function speakAll(items, lang, { onLine = () => {}, onEnd = () => {}, rate = 0.9 } = {}) {
+    if (!('speechSynthesis' in window)) { onEnd(); return () => {}; }
+    speechSynthesis.cancel();
+    const token = ++playToken;
+    const all = [];
+    for (const loc of LOCALES[lang]) all.push(...voices.filter(v => v.lang.replace('_', '-').startsWith(loc) && !all.includes(v)));
+    const speakers = [...new Set(items.map(i => i.speaker).filter(Boolean))];
+    let i = 0;
+    const next = () => {
+      if (token !== playToken) return;           // inzwischen gestoppt oder neu gestartet
+      if (i >= items.length) { onEnd(); return; }
+      const item = items[i];
+      const u = new SpeechSynthesisUtterance(item.text);
+      const si = Math.max(0, speakers.indexOf(item.speaker));
+      const v = all.length > 1 ? all[si % all.length] : pickVoice(lang);
+      if (v) u.voice = v;
+      u.lang = v ? v.lang : LOCALES[lang][0];
+      u.rate = rate;
+      if (all.length <= 1 && si % 2 === 1) u.pitch = 1.25;
+      onLine(i);
+      i++;
+      u.onend = () => setTimeout(next, 350);
+      u.onerror = () => setTimeout(next, 350);
+      speechSynthesis.speak(u);
+    };
+    next();
+    return () => { playToken++; speechSynthesis.cancel(); };
   }
 
   // ---------- Spracherkennung (für Sprechübungen) ----------
@@ -55,7 +89,7 @@ const Speech = (() => {
 
   const canSpeak = () => 'speechSynthesis' in window;
 
-  return { speak, canSpeak, canListen, listen };
+  return { speak, speakAll, canSpeak, canListen, listen };
 })();
 
 // Ein Lautsprecher-Button als HTML

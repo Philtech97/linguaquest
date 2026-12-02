@@ -5,8 +5,9 @@ Läuft im Browser und lässt sich auf dem iPhone als App installieren (PWA, funk
 
 ## Inhalte
 
-- **Lernpfad** (Startseite): führt Schritt für Schritt von A1 bis B2 – Italienisch 241, Englisch 205 Schritte.
-  Pro Niveau: Wortschatz-Pakete (25 Wörter), Grammatik-Lektionen (vor den passenden Verbübungen),
+- **Lernpfad** (Startseite): führt Schritt für Schritt von A1 bis B2 – Italienisch 286, Englisch 250 Schritte.
+  Pro Niveau: Wortschatz-Pakete (25 Wörter), nach je 3 Paketen „Sätze bauen“, Grammatik-Lektionen
+  (vor den passenden Verbübungen), Lese-/Hörtexte,
   Konjugations-Einheiten (bis zu 12 Verben) und ein Abschlusstest (20 Fragen, ab 80 %). Der Abschlusstest
   kann vorgezogen werden, um ein Niveau zu überspringen. Der Pfad wird automatisch aus allen Inhalten
   erzeugt (`js/path.js`) und wächst mit, wenn neue Wörter, Lektionen oder Verben dazukommen.
@@ -14,9 +15,12 @@ Läuft im Browser und lässt sich auf dem iPhone als App installieren (PWA, funk
 - **Wortschatz:** 2.383 Begriffe (A1: 502, A2: 504, B1: 703, B2: 674), jeweils Deutsch / Englisch /
   Italienisch mit Beispielsatz → 4.766 Lernkarten. Orientiert am Grundwortschatz der gängigen
   Prüfungslisten (Goethe/ÖSD, Cambridge, CILS) pro Niveau.
-- **Grammatik:** 10 Themen Englisch, 11 Themen Italienisch (A1–B2) mit Erklärung und Übungen –
-  u. a. Zukunftsformen (will / going to, Futuro semplice, Futuro anteriore), -ing-Form (Gerund)
-  und stare + gerundio.
+- **Grammatik:** 14 Themen Englisch, 15 Themen Italienisch (A1–B2) mit Erklärung und Übungen – u. a.
+  Artikel, Präpositionen, Modalverben, Relativsätze, Possessiv- und Objektpronomen, ci/ne, Steigerung,
+  Zukunftsformen, -ing-Form und stare + gerundio.
+- **Lesen & Hören:** 16 Texte und Dialoge (je 2 pro Niveau und Sprache) zum Anhören, mit Übersetzung per
+  Antippen, Hörmodus und Verständnisfragen (`js/data/texts-*.js`).
+- **Sätze bauen:** Beispielsätze aus dem Wortschatz aus Wortbausteinen zusammensetzen (`js/build.js`).
 - **Einstufungstest** pro Sprache.
 - **Konjugationstrainer** (Tab „Verben"):
   - Italienisch: 145 Verben in 10 Zeiten (Presente, Passato prossimo, Stare + gerundio, Imperfetto,

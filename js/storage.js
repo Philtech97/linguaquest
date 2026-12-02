@@ -10,9 +10,10 @@ const Storage = (() => {
     achievements: [],   // IDs freigeschalteter Erfolge
     grammar: {},        // "en:be" -> beste Trefferquote in %
     conj: {},           // "conj:it:parlare:pres" -> Lernstand einer Verb-Zeit-Kombination
-    path: {},           // "it:A1" -> Niveau bestanden, "it:doneCount" -> geschaffte Schritte
+    path: {},
+    texts: {},          // "it:bar" -> beste Trefferquote der Verständnisfragen           // "it:A1" -> Niveau bestanden, "it:doneCount" -> geschaffte Schritte
     placement: {},      // "en" -> eingestuftes Niveau, z. B. "A2"
-    stats: { sessions: 0, answers: 0, correct: 0, bestCombo: 0, conjCorrect: 0 },
+    stats: { sessions: 0, answers: 0, correct: 0, bestCombo: 0, conjCorrect: 0, buildCorrect: 0 },
     settings: { lang: 'en', dailyGoal: 50, newPerSession: 8, sessionSize: 15, speaking: true },
   });
 

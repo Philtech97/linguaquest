@@ -9,6 +9,7 @@
 // Ein Schritt ist geschafft, wenn alle Inhalte mindestens einmal richtig beantwortet wurden.
 const Path = (() => {
   const PACK = 25, VERB_CHUNK = 12, CHECK_Q = 20, CHECK_PASS = 0.8;
+  const BUILD_EVERY = 3, BUILD_N = 8; // nach je 3 Wortpaketen: 8 Sätze bauen
   const L = SRS.LEVELS;
   const cache = {};
   const st = () => Storage.get();
@@ -23,15 +24,30 @@ const Path = (() => {
       const li = L.indexOf(lv);
       const words = SRS.words(lang, lv);
       const vocab = [];
+      let sinceBuild = [];
+      const pushBuild = () => {
+        const k = vocab.filter(s => s.type === 'build').length;
+        vocab.push({ id: `b:${lv}:${k}`, type: 'build', level: lv, icon: '🧩', title: `Sätze bauen · ${lv} Teil ${k + 1}`,
+          sub: `${BUILD_N} Beispielsätze mit den Wörtern aus den letzten Paketen`, ids: sinceBuild, key: `${lang}:b:${lv}:${k}` });
+        sinceBuild = [];
+      };
       for (let i = 0; i < words.length; i += PACK) {
         const chunk = words.slice(i, i + PACK);
         vocab.push({ id: `v:${lv}:${i / PACK}`, type: 'vocab', level: lv, icon: '📚',
           title: `Wortschatz ${lv} · Paket ${i / PACK + 1}`,
           sub: chunk.slice(0, 4).map(w => w.de).join(', ') + ' …', ids: chunk.map(w => w.id) });
+        sinceBuild.push(...chunk.map(w => w.id));
+        if ((i / PACK + 1) % BUILD_EVERY === 0) pushBuild();
       }
+      if (sinceBuild.length) pushBuild();
       // Grammatik zuerst, damit die Regel vor der Verbübung erklärt ist
       const others = (window.GRAMMAR[lang] || []).filter(g => g.level === lv).map(g => ({
         id: `g:${g.id}`, type: 'grammar', level: lv, icon: '📐', title: g.title, sub: 'Grammatik-Lektion', topic: g.id }));
+      // Lese- und Hörtexte des Niveaus
+      for (const tx of Texts.list(lang).filter(x => x.level === lv)) {
+        others.push({ id: `t:${tx.id}`, type: 'text', level: lv, icon: tx.type === 'dialog' ? '💬' : '📖',
+          title: tx.title, sub: tx.type === 'dialog' ? 'Dialog anhören & verstehen' : 'Text lesen & verstehen', textId: tx.id });
+      }
       // Konjugation: jede Kombination Verb + Zeit kommt genau einmal vor –
       // auf dem höheren der beiden Niveaus (Verb-Niveau bzw. Zeit-Niveau)
       for (const t of Conj.TENSES[lang]) {
@@ -68,6 +84,8 @@ const Path = (() => {
       case 'grammar': return { done: (s.grammar[`${lang}:${step.topic}`] || 0) >= 80 ? 1 : 0, total: 1 };
       case 'conj': return { done: step.verbs.filter(inf => { const c = s.conj[`conj:${lang}:${inf}:${step.tense}`]; return c && c.correct > 0; }).length, total: step.verbs.length };
       case 'check': return { done: levelPassed(lang, step.level) ? 1 : 0, total: 1 };
+      case 'build': return { done: Math.min((s.path || {})[step.key] || 0, BUILD_N), total: BUILD_N };
+      case 'text': return { done: Texts.isDone(lang, step.textId) ? 1 : 0, total: 1 };
     }
   }
   const isDone = (lang, step) => levelPassed(lang, step.level) || (p => p.done >= p.total)(progress(lang, step));
@@ -94,6 +112,8 @@ const Path = (() => {
       case 'grammar': return Grammar.openTopic(lang, step.topic, 'path');
       case 'conj': return Conj.start(lang, step.tense, { verbs: step.verbs, back: 'path' });
       case 'check': return checkpoint(lang, step.level);
+      case 'build': return Build.start(lang, { ids: step.ids, stepKey: step.key, back: 'path' });
+      case 'text': return Texts.open(lang, step.textId, 'path');
     }
   }
 
@@ -119,6 +139,8 @@ const Path = (() => {
     return `<div class="stack"><div class="mastered" style="width:${p.total ? (p.done / p.total) * 100 : 0}%"></div></div>
       <div class="muted small">${step.type === 'grammar' ? (p.done ? 'Geschafft' : 'Lektion lesen und Übung mit mind. 80 % abschließen')
         : step.type === 'check' ? (p.done ? 'Bestanden' : `${CHECK_Q} gemischte Fragen`)
+        : step.type === 'text' ? (p.done ? 'Verstanden' : `Anhören, lesen und mind. ${Texts.PASS} % der Fragen richtig`)
+        : step.type === 'build' ? `${p.done} von ${p.total} Sätzen richtig gebaut`
         : `${p.done} von ${p.total} ${step.type === 'vocab' ? 'Wörtern' : 'Verben'} gelernt`}</div>`;
   }
 

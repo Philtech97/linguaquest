@@ -79,7 +79,9 @@ const Grammar = (() => {
           if (b.dataset.val === right) b.classList.add('correct');
         });
         if (!ok) btn.classList.add('wrong');
-        const full = sentence.replace('___', right);
+        // "(kein Artikel)" o. Ä. wird nicht vorgelesen, sondern weggelassen
+        const fill = right.startsWith('(') ? '' : right;
+        const full = sentence.replace('___', fill).replace(/\s+/g, ' ').trim();
         document.querySelector('.gap').textContent = right;
         if (ok) { correct++; Game.addXp(5); }
         const fb = document.getElementById('feedback');

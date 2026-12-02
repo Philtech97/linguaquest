@@ -35,6 +35,49 @@
     ],
   },
   {
+    id: 'articles', level: 'A1', title: 'Artikel: a, an, the – oder keiner',
+    explain: `<table class="conj">
+      <tr><th>Artikel</th><th>Wann?</th><th>Beispiel</th></tr>
+      <tr><td><b>a</b></td><td>unbestimmt, vor Konsonant-<i>Laut</i></td><td>a car, a <b>u</b>niversity (gesprochen „ju")</td></tr>
+      <tr><td><b>an</b></td><td>unbestimmt, vor Vokal-<i>Laut</i></td><td>an apple, an <b>h</b>our (h stumm)</td></tr>
+      <tr><td><b>the</b></td><td>bestimmt, bekannt oder einzigartig</td><td>the sun, Close the door.</td></tr>
+      <tr><td><b>kein Artikel</b></td><td>Allgemeines (Plural/unzählbar), Mahlzeiten, Sprachen, Sport</td><td>I like dogs. · have breakfast · speak English</td></tr></table>
+      <p>⚠️ Anders als im Deutschen: Berufe mit <b>a</b>: <i>She is <b>a</b> doctor.</i> – Sie ist Ärztin.</p>`,
+    exercises: [
+      ['She is ___ teacher.', ['a', 'an', 'the'], 'Sie ist Lehrerin.'],
+      ['I eat ___ apple every day.', ['an', 'a', 'the'], 'Ich esse jeden Tag einen Apfel.'],
+      ['___ sun is shining.', ['The', 'A', 'An'], 'Die Sonne scheint.'],
+      ["I'll be there in ___ hour.", ['an', 'a', 'the'], 'Ich bin in einer Stunde da.'],
+      ['I love ___ music.', ['(kein Artikel)', 'the', 'a'], 'Ich liebe Musik.'],
+      ['We have ___ breakfast at 7.', ['(kein Artikel)', 'a', 'the'], 'Wir frühstücken um 7.'],
+      ['Can you close ___ door, please?', ['the', 'a', 'an'], 'Kannst du bitte die Tür zumachen?'],
+      ["Oxford is ___ university town.", ['a', 'an', 'the'], 'Oxford ist eine Universitätsstadt.'],
+    ],
+  },
+  {
+    id: 'prepositions', level: 'A1', title: 'Präpositionen: in, on, at',
+    explain: `<p><b>Zeit:</b></p>
+      <table class="conj">
+      <tr><td><b>at</b></td><td>Uhrzeit, Zeitpunkt</td><td>at 7 o'clock, at night, at the weekend</td></tr>
+      <tr><td><b>on</b></td><td>Tage, Datum</td><td>on Monday, on 3 May, on my birthday</td></tr>
+      <tr><td><b>in</b></td><td>Monate, Jahre, Jahreszeiten, Tageszeiten</td><td>in July, in 2020, in summer, in the morning</td></tr></table>
+      <p><b>Ort:</b></p>
+      <table class="conj">
+      <tr><td><b>in</b></td><td>in etwas drin, Städte/Länder</td><td>in the kitchen, in London</td></tr>
+      <tr><td><b>on</b></td><td>auf einer Fläche</td><td>on the table, on the wall</td></tr>
+      <tr><td><b>at</b></td><td>an einem Punkt/Ort</td><td>at the station, at home, at work</td></tr></table>`,
+    exercises: [
+      ['The meeting is ___ Monday.', ['on', 'in', 'at'], 'Die Besprechung ist am Montag.'],
+      ["I get up ___ 7 o'clock.", ['at', 'on', 'in'], 'Ich stehe um 7 Uhr auf.'],
+      ['My birthday is ___ July.', ['in', 'on', 'at'], 'Mein Geburtstag ist im Juli.'],
+      ['The keys are ___ the table.', ['on', 'in', 'at'], 'Die Schlüssel liegen auf dem Tisch.'],
+      ['She lives ___ Rome.', ['in', 'at', 'on'], 'Sie wohnt in Rom.'],
+      ["I'm ___ home tonight.", ['at', 'in', 'on'], 'Ich bin heute Abend zu Hause.'],
+      ['We met ___ 2019.', ['in', 'on', 'at'], 'Wir haben uns 2019 kennengelernt.'],
+      ["I'll call you ___ the morning.", ['in', 'on', 'at'], 'Ich rufe dich am Vormittag an.'],
+    ],
+  },
+  {
     id: 'past-simple', level: 'A2', title: 'Past Simple',
     explain: `<p>Für <b>abgeschlossene Handlungen</b> in der Vergangenheit (yesterday, last year, two days ago).</p>
       <p>Regelmäßig: Verb + <b>-ed</b>: work<b>ed</b>, play<b>ed</b>, visit<b>ed</b>.<br>
@@ -87,6 +130,28 @@
     ],
   },
   {
+    id: 'modals', level: 'A2', title: 'Modalverben: can, must, have to, should, might',
+    explain: `<table class="conj">
+      <tr><th>Verb</th><th>Bedeutung</th><th>Beispiel</th></tr>
+      <tr><td><b>can / could</b></td><td>können / konnte, Bitte</td><td>I can swim. · Could you help me?</td></tr>
+      <tr><td><b>must</b></td><td>müssen (eigene Überzeugung)</td><td>I must call my mum.</td></tr>
+      <tr><td><b>have to</b></td><td>müssen (Regel, von außen)</td><td>I have to wear a uniform.</td></tr>
+      <tr><td><b>should</b></td><td>sollte (Rat)</td><td>You should see a doctor.</td></tr>
+      <tr><td><b>may / might</b></td><td>vielleicht, könnte sein</td><td>It might rain.</td></tr></table>
+      <p>⚠️ <b>mustn't</b> = darf nicht · <b>don't have to</b> = muss nicht</p>
+      <p>Modalverben haben <b>kein -s</b> (he can), <b>kein do</b> (Can you …?) und danach die Grundform ohne to – außer bei <i>have to</i>.</p>`,
+    exercises: [
+      ['___ you help me, please?', ['Can', 'Must', 'Should'], 'Kannst du mir bitte helfen?'],
+      ["You ___ smoke here. It's forbidden.", ["mustn't", "don't have to", "might"], 'Du darfst hier nicht rauchen. Es ist verboten.'],
+      ["Tomorrow is Sunday, so I ___ get up early.", ["don't have to", "mustn't", "can't"], 'Morgen ist Sonntag, also muss ich nicht früh aufstehen.'],
+      ['You look tired. You ___ go to bed.', ['should', 'shouldn\'t', 'mustn\'t'], 'Du siehst müde aus. Du solltest ins Bett gehen.'],
+      ['She ___ speak four languages.', ['can', 'cans', 'can to'], 'Sie kann vier Sprachen sprechen.'],
+      ['It ___ rain later – take an umbrella.', ['might', 'must', 'has to'], 'Es könnte später regnen – nimm einen Schirm mit.'],
+      ["I ___ wear a uniform at work. It's a rule.", ['have to', 'can', 'might'], 'Ich muss in der Arbeit eine Uniform tragen. Das ist Vorschrift.'],
+      ['When I was five, I ___ already read.', ['could', 'can', 'must'], 'Mit fünf konnte ich schon lesen.'],
+    ],
+  },
+  {
     id: 'present-perfect', level: 'B1', title: 'Present Perfect vs. Past Simple',
     explain: `<p><b>Present Perfect</b> (have/has + 3. Form) verbindet Vergangenheit mit <b>jetzt</b>:<br>
       Erfahrungen (ever, never), gerade passiert (just, already, yet), Dauer bis jetzt (for, since).</p>
@@ -135,6 +200,26 @@
       ['Would you mind ___ the window?', ['opening', 'to open', 'open'], 'Würde es dir etwas ausmachen, das Fenster zu öffnen?'],
       ['Before ___, turn off the lights.', ['leaving', 'to leave', 'leave'], 'Mach das Licht aus, bevor du gehst.'],
       ["I'm thinking about ___ to Rome.", ['moving', 'to move', 'move'], 'Ich denke darüber nach, nach Rom zu ziehen.'],
+    ],
+  },
+  {
+    id: 'relative', level: 'B1', title: 'Relativsätze: who, which, that, whose, where',
+    explain: `<table class="conj">
+      <tr><td><b>who</b></td><td>für Personen</td><td>the man <b>who</b> lives here</td></tr>
+      <tr><td><b>which</b></td><td>für Dinge, Tiere</td><td>the car <b>which</b> I bought</td></tr>
+      <tr><td><b>that</b></td><td>für beides – aber nicht nach Komma</td><td>the book <b>that</b> I read</td></tr>
+      <tr><td><b>whose</b></td><td>dessen / deren</td><td>the woman <b>whose</b> son is ill</td></tr>
+      <tr><td><b>where</b></td><td>wo (Ort)</td><td>the town <b>where</b> I grew up</td></tr></table>
+      <p><b>Mit Komma</b> (Zusatzinfo): nur <i>who/which</i>, nie <i>that</i>: <i>My sister, <b>who</b> lives in Rome, …</i></p>
+      <p>Ist das Relativpronomen <b>Objekt</b>, kann man es weglassen: <i>The book (that) I read was great.</i></p>`,
+    exercises: [
+      ['The woman ___ lives next door is a nurse.', ['who', 'which', 'whose'], 'Die Frau, die nebenan wohnt, ist Krankenschwester.'],
+      ['This is the book ___ I told you about.', ['that', 'who', 'whose'], 'Das ist das Buch, von dem ich dir erzählt habe.'],
+      ["That's the man ___ car was stolen.", ['whose', 'who', 'which'], 'Das ist der Mann, dessen Auto gestohlen wurde.'],
+      ['This is the restaurant ___ we first met.', ['where', 'which', 'who'], 'Das ist das Restaurant, in dem wir uns kennengelernt haben.'],
+      ['My brother, ___ lives in Rome, is a chef.', ['who', 'that', 'which'], 'Mein Bruder, der in Rom lebt, ist Koch.'],
+      ['Rome, ___ is the capital of Italy, is very old.', ['which', 'that', 'who'], 'Rom, das die Hauptstadt Italiens ist, ist sehr alt.'],
+      ['I need a phone ___ takes good photos.', ['that', 'who', 'whose'], 'Ich brauche ein Handy, das gute Fotos macht.'],
     ],
   },
   {

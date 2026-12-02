@@ -338,3 +338,30 @@ body { padding-top: env(safe-area-inset-top); -webkit-tap-highlight-color: trans
 .status.solid { background: var(--solid); color: #04223a; }
 .stack .solid { background: var(--solid); }
 .legend-hint { opacity: .65; font-size: .8em; }
+
+/* ---------- Lesen & Hören ---------- */
+.text-controls { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 4px; }
+.text-lines { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.text-lines.hidden .line-text { filter: blur(7px); user-select: none; }
+.text-lines.hidden .speaker { opacity: .6; }
+.text-line { padding: 10px 12px; border-radius: 12px; background: var(--panel-2); cursor: pointer; border: 2px solid transparent; transition: border-color .2s, background .2s; }
+.text-line.active { border-color: var(--gold); background: rgba(255, 201, 77, .12); }
+.text-line .speaker { font-size: .78rem; font-weight: 800; color: var(--accent-2); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
+.line-row { display: flex; align-items: center; gap: 10px; }
+.line-text { flex: 1; line-height: 1.45; }
+.line-de { display: none; color: var(--muted); font-size: .9rem; margin-top: 4px; }
+.text-line.show-de .line-de { display: block; }
+.text-lines.hidden .line-de { display: none !important; }
+.options.one-col { grid-template-columns: 1fr; }
+
+/* ---------- Sätze bauen ---------- */
+.build-de { font-size: 1.3rem; font-weight: 700; margin: 6px 0 4px; line-height: 1.4; }
+.build-answer { min-height: 56px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center;
+  padding: 10px; margin: 14px 0 10px; border-bottom: 2px dashed var(--panel-2); }
+.build-pool { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.tile { border: 0; background: var(--panel-2); color: var(--text); font-weight: 700; font-size: 1.05rem;
+  padding: 10px 14px; border-radius: 10px; box-shadow: 0 3px 0 rgba(0,0,0,.35); }
+.build-answer .tile { background: var(--accent); color: #fff; }
+.tile.used { opacity: .15; box-shadow: none; }
+.build-actions { display: flex; gap: 8px; margin-top: 16px; }
+.build-actions .btn { flex: 1; }

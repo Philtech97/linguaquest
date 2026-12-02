@@ -78,6 +78,17 @@ const App = (() => {
       })()}
 
       <div class="grid">
+        <div class="card level-tile" id="textsCard">
+          <h3>📖 Lesen & Hören</h3>
+          <p class="muted">${Texts.list(lang()).filter(t => Texts.isDone(lang(), t.id)).length} von ${Texts.list(lang()).length} Texten verstanden</p>
+        </div>
+        <div class="card level-tile" id="buildCard">
+          <h3>🧩 Sätze bauen</h3>
+          <p class="muted">Sätze aus deinen gelernten Wörtern zusammensetzen</p>
+        </div>
+      </div>
+
+      <div class="grid">
         ${SRS.LEVELS.map(lv => {
           const s = SRS.summary(lang(), lv);
           return `<div class="card level-tile" data-level="${lv}">
@@ -97,6 +108,8 @@ const App = (() => {
     if (hi) hi.onclick = () => { localStorage.setItem('lq-hide-install', '1'); route(); };
     Path.bindHome(lang());
     document.getElementById('verbsCard').onclick = () => go('verbs');
+    document.getElementById('textsCard').onclick = () => go('texts');
+    document.getElementById('buildCard').onclick = () => Build.start(lang(), { back: 'home' });
     document.querySelectorAll('.level-tile[data-level]').forEach(t => t.onclick = () => {
       selectedLevel = t.dataset.level;
       go('vocab');
@@ -221,15 +234,17 @@ const App = (() => {
     grammar: [() => Grammar.viewList(lang()), () => Grammar.bindList(lang())],
     verbs: [() => Conj.viewList(lang()), () => Conj.bindList(lang())],
     path: [() => Path.viewMap(lang()), () => Path.bindMap(lang())],
+    texts: [() => Texts.viewList(lang()), () => Texts.bindList(lang())],
     stats: [viewStats, bindStats],
   };
 
   function route() {
     const name = (location.hash || '#home').slice(1);
+    Texts.stop(); // laufende Text-Wiedergabe beim Seitenwechsel beenden
     const [view, bind] = views[name] || views.home;
     document.getElementById('app').innerHTML = view();
     bind();
-    document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('active', a.dataset.view === (name === 'path' ? 'home' : name)));
+    document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('active', a.dataset.view === (['path', 'texts'].includes(name) ? 'home' : name)));
     updateHeader();
     Updater.applyIfIdle(); // wartendes Update einspielen, sobald keine Übung mehr läuft
   }
