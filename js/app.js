@@ -92,7 +92,7 @@ const App = (() => {
         ${SRS.LEVELS.map(lv => {
           const s = SRS.summary(lang(), lv);
           return `<div class="card level-tile" data-level="${lv}">
-            <div class="badge">${lv}</div>
+            <div class="badge">${lv}${lv === 'B2' ? ' ⭐' : ''}</div>
             <p class="muted">${s.mastered}/${s.total} gemeistert${s.due ? ` · ${s.due} fällig` : ''}</p>
             ${progressStack(s, false)}
           </div>`;
@@ -123,7 +123,7 @@ const App = (() => {
     return `
       <div class="card">
         <div class="level-pick">
-          ${SRS.LEVELS.map(lv => `<button class="btn ${lv === selectedLevel ? '' : 'secondary'}" data-lv="${lv}">${lv}</button>`).join('')}
+          ${SRS.LEVELS.map(lv => `<button class="btn ${lv === selectedLevel ? '' : 'secondary'}" data-lv="${lv}">${lv}${lv === 'B2' ? ' ⭐' : ''}</button>`).join('')}
         </div>
         <h2>Niveau ${selectedLevel}</h2>
         ${progressStack(sum, true, true)}

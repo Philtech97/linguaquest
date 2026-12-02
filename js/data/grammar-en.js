@@ -223,6 +223,80 @@
     ],
   },
   {
+    id: 'past-perfect', level: 'B1', title: 'Past Perfect (Vorvergangenheit)',
+    explain: `<p><b>had + 3. Form</b>: für etwas, das <b>vor</b> einem anderen Zeitpunkt in der Vergangenheit passiert ist.</p>
+      <p><i>When we arrived, the film <b>had</b> already <b>started</b>.</i> – Als wir ankamen, hatte der Film schon angefangen.</p>
+      <p>Typisch nach <b>after, before, when, by the time</b> und mit <b>already, never, just</b>.</p>
+      <p>⚠️ Vergleich: <i>When I arrived, she <b>left</b>.</i> (sie ging, als ich kam) – <i>When I arrived, she <b>had left</b>.</i> (sie war schon weg)</p>`,
+    exercises: [
+      ['When we arrived, the film ___ already started.', ['had', 'has', 'was'], 'Als wir ankamen, hatte der Film schon angefangen.'],
+      ['She was tired because she ___ all day.', ['had worked', 'has worked', 'works'], 'Sie war müde, weil sie den ganzen Tag gearbeitet hatte.'],
+      ['I ___ never seen the sea before I went to Italy.', ['had', 'have', 'was'], 'Ich hatte das Meer nie gesehen, bevor ich nach Italien fuhr.'],
+      ['After he ___ dinner, he watched TV.', ['had eaten', 'has eaten', 'eats'], 'Nachdem er gegessen hatte, sah er fern.'],
+      ['By the time I got to the station, the train ___.', ['had left', 'has left', 'leaves'], 'Als ich zum Bahnhof kam, war der Zug schon weg.'],
+      ['They ___ each other for years before they got married.', ['had known', 'have known', 'are knowing'], 'Sie kannten sich schon jahrelang, bevor sie heirateten.'],
+    ],
+  },
+  {
+    id: 'conditional3', level: 'B2', title: 'If-Sätze Typ 3 (hätte … gehabt)',
+    explain: `<p>Für <b>Vergangenes, das nicht passiert ist</b> – man stellt sich vor, wie es anders gelaufen wäre:</p>
+      <p><b>If + Past Perfect, would have + 3. Form</b><br>
+      <i>If I <b>had studied</b>, I <b>would have passed</b> the exam.</i> – Wenn ich gelernt hätte, hätte ich die Prüfung bestanden.</p>
+      <p>Verneint: <i>If it <b>hadn't</b> rained, we <b>wouldn't have</b> stayed at home.</i></p>
+      <p>Zur Wiederholung: Typ 1 = realistisch (<i>If it rains, I will …</i>), Typ 2 = unwahrscheinlich jetzt (<i>If I had …, I would …</i>), Typ 3 = Vergangenheit.</p>`,
+    exercises: [
+      ['If I had studied, I ___ the exam.', ['would have passed', 'would pass', 'will pass'], 'Wenn ich gelernt hätte, hätte ich die Prüfung bestanden.'],
+      ['If you ___ me, I would have helped you.', ['had called', 'called', 'would call'], 'Wenn du mich angerufen hättest, hätte ich dir geholfen.'],
+      ['We ___ the train if we had left earlier.', ['would have caught', 'would catch', 'had caught'], 'Wir hätten den Zug erwischt, wenn wir früher losgefahren wären.'],
+      ["If she hadn't been ill, she ___ to the party.", ['would have come', 'would come', 'had come'], 'Wenn sie nicht krank gewesen wäre, wäre sie zur Party gekommen.'],
+      ['I ___ that if I had known.', ["wouldn't have said", "won't say", "didn't say"], 'Das hätte ich nicht gesagt, wenn ich es gewusst hätte.'],
+      ['If it ___ rained, we would have gone to the beach.', ["hadn't", "didn't", "wouldn't have"], 'Wenn es nicht geregnet hätte, wären wir an den Strand gegangen.'],
+    ],
+  },
+  {
+    id: 'phrasal-verbs', level: 'B2', title: 'Phrasal Verbs (give up, look after …)',
+    explain: `<p><b>Phrasal Verbs</b> = Verb + kleines Wort (up, out, on, off …). Die Bedeutung ist oft ganz anders als das Grundverb:</p>
+      <table class="conj">
+      <tr><td><b>give up</b></td><td>aufgeben, aufhören mit</td></tr>
+      <tr><td><b>look after</b></td><td>sich kümmern um</td></tr>
+      <tr><td><b>run out of</b></td><td>ausgehen (z. B. Milch)</td></tr>
+      <tr><td><b>put off</b></td><td>verschieben</td></tr>
+      <tr><td><b>get on (with)</b></td><td>sich verstehen (mit)</td></tr>
+      <tr><td><b>come up with</b></td><td>sich ausdenken</td></tr>
+      <tr><td><b>turn down</b></td><td>ablehnen (auch: leiser stellen)</td></tr>
+      <tr><td><b>carry on</b></td><td>weitermachen</td></tr>
+      <tr><td><b>find out</b></td><td>herausfinden</td></tr></table>
+      <p>Tipp: Lern sie wie Vokabeln – immer als Ganzes.</p>`,
+    exercises: [
+      ["I'm trying to give ___ smoking.", ['up', 'out', 'off'], 'Ich versuche, mit dem Rauchen aufzuhören.'],
+      ["Can you look ___ my cat while I'm away?", ['after', 'for', 'up'], 'Kannst du dich um meine Katze kümmern, während ich weg bin?'],
+      ["We've run ___ of milk.", ['out', 'off', 'up'], 'Die Milch ist aus.'],
+      ['The meeting was put ___ until next week.', ['off', 'out', 'on'], 'Die Besprechung wurde auf nächste Woche verschoben.'],
+      ['I get ___ well with my colleagues.', ['on', 'off', 'up'], 'Ich verstehe mich gut mit meinen Kollegen.'],
+      ['She came ___ with a brilliant idea.', ['up', 'out', 'on'], 'Sie hatte eine geniale Idee.'],
+      ['He turned ___ the job offer.', ['down', 'up', 'off'], 'Er hat das Jobangebot abgelehnt.'],
+      ["Please carry ___ – don't let me interrupt you.", ['on', 'off', 'out'], 'Bitte mach weiter – lass dich nicht von mir unterbrechen.'],
+    ],
+  },
+  {
+    id: 'wish', level: 'B2', title: 'I wish / If only (Wünsche & Bedauern)',
+    explain: `<table class="conj">
+      <tr><th>Wunsch über …</th><th>Form</th><th>Beispiel</th></tr>
+      <tr><td>die Gegenwart</td><td>wish + <b>Past Simple</b></td><td>I wish I <b>had</b> more time. (Ich wünschte, ich hätte …)</td></tr>
+      <tr><td>die Vergangenheit (Bedauern)</td><td>wish + <b>Past Perfect</b></td><td>I wish I <b>had studied</b> harder. (… hätte gelernt)</td></tr>
+      <tr><td>Ärger über andere</td><td>wish + <b>would</b></td><td>I wish you <b>would</b> stop! (Hör doch endlich auf!)</td></tr>
+      <tr><td>Fähigkeit</td><td>wish + <b>could</b></td><td>I wish I <b>could</b> swim.</td></tr></table>
+      <p><b>If only</b> ist dasselbe, nur stärker: <i>If only it weren't so cold!</i> – Bei <i>be</i> oft <b>were</b> für alle Personen.</p>`,
+    exercises: [
+      ['I wish I ___ more time.', ['had', 'have', 'will have'], 'Ich wünschte, ich hätte mehr Zeit.'],
+      ['I wish I ___ harder at school.', ['had studied', 'studied', 'would study'], 'Ich wünschte, ich hätte in der Schule mehr gelernt.'],
+      ['If only it ___ so cold!', ["weren't", "isn't", "won't be"], 'Wenn es doch nur nicht so kalt wäre!'],
+      ['I wish you ___ stop interrupting me.', ['would', 'will', 'had'], 'Ich wünschte, du würdest aufhören, mich zu unterbrechen.'],
+      ['She wishes she ___ speak Italian.', ['could', 'can', 'will'], 'Sie wünschte, sie könnte Italienisch sprechen.'],
+      ["I wish I ___ that – I'm sorry.", ["hadn't said", "didn't say", "wouldn't say"], 'Ich wünschte, ich hätte das nicht gesagt – es tut mir leid.'],
+    ],
+  },
+  {
     id: 'passive', level: 'B2', title: 'Passiv',
     explain: `<p>Passiv = Form von <b>be</b> + <b>3. Form</b> (Partizip). Wer es tut, steht mit <b>by</b> dahinter.</p>
       <p>Present: is made · Past: <b>was</b> made · Present Perfect: <b>has been</b> made · Future: <b>will be</b> made</p>

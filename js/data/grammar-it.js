@@ -242,6 +242,24 @@
     ],
   },
   {
+    id: 'relativi', level: 'B1', title: 'Relativpronomen: che, cui, quello che',
+    explain: `<table class="conj">
+      <tr><td><b>che</b></td><td>der/die/das (Subjekt oder Objekt)</td><td>il ragazzo <b>che</b> parla · il libro <b>che</b> leggo</td></tr>
+      <tr><td><b>cui</b></td><td>nach Präposition</td><td>la città <b>in cui</b> abito · l'amico <b>con cui</b> esco · il film <b>di cui</b> parlo</td></tr>
+      <tr><td><b>il/la quale</b></td><td>wie che/cui, eher formell</td><td>la persona <b>con la quale</b> lavoro</td></tr>
+      <tr><td><b>quello che / ciò che</b></td><td>das, was</td><td>Non capisco <b>quello che</b> dici.</td></tr></table>
+      <p>⚠️ Nie „che" nach einer Präposition: <i>la casa <s>in che</s> → in cui</i>.</p>`,
+    exercises: [
+      ['Il ragazzo ___ parla è mio fratello.', ['che', 'cui', 'chi'], 'Der Junge, der spricht, ist mein Bruder.'],
+      ['La città in ___ abito è piccola.', ['cui', 'che', 'quale'], 'Die Stadt, in der ich wohne, ist klein.'],
+      ['Il libro ___ ti ho parlato è bellissimo.', ['di cui', 'che', 'cui'], 'Das Buch, von dem ich dir erzählt habe, ist wunderschön.'],
+      ['La persona con ___ lavoro è simpatica.', ['cui', 'che', 'chi'], 'Die Person, mit der ich arbeite, ist nett.'],
+      ['Non capisco ___ dici.', ['quello che', 'che', 'cui'], 'Ich verstehe nicht, was du sagst.'],
+      ['Ecco la ragazza ___ ho conosciuto ieri.', ['che', 'cui', 'di cui'], 'Da ist das Mädchen, das ich gestern kennengelernt habe.'],
+      ['È il motivo per ___ sono venuto.', ['cui', 'che', 'quale'], 'Das ist der Grund, warum ich gekommen bin.'],
+    ],
+  },
+  {
     id: 'congiuntivo', level: 'B2', title: 'Congiuntivo presente',
     explain: `<p>Nach Ausdrücken von <b>Meinung, Wunsch, Zweifel, Gefühl</b>: penso che, credo che, spero che, voglio che, è importante che …</p>
       <p>-are: parl<b>i</b>, parl<b>i</b>, parl<b>i</b>, parl<b>iamo</b>, parl<b>iate</b>, parl<b>ino</b><br>
@@ -288,6 +306,56 @@
       ['Entro domani avrò ___ il libro.', ['letto', 'leggiuto', 'leggerò'], 'Bis morgen werde ich das Buch gelesen haben.'],
       ['Maria è in ritardo: avrà ___ il treno.', ['perso', 'persa', 'perdere'], 'Maria ist spät dran: Sie wird wohl den Zug verpasst haben.'],
       ['Appena (voi) ___ mangiato, partiamo.', ['avrete', 'sarete', 'avreste'], 'Sobald ihr gegessen habt, fahren wir los.'],
+    ],
+  },
+  {
+    id: 'passivo', level: 'B2', title: 'Passiv (essere, venire, si)',
+    explain: `<p><b>essere + Partizip</b> (das Partizip passt sich an), wer es tut, steht mit <b>da</b>:</p>
+      <p><i>La casa <b>è stata costruita da</b> mio nonno.</i> – Das Haus wurde von meinem Großvater gebaut.</p>
+      <p><b>venire + Partizip</b> (nur in einfachen Zeiten, betont den Vorgang): <i>I biglietti <b>vengono venduti</b> online.</i></p>
+      <p><b>si passivante</b> (sehr häufig, „man"): <i>In Italia <b>si mangia</b> molta pasta.</i> · Plural: <i>Qui <b>si vendono</b> case.</i></p>`,
+    exercises: [
+      ['Il libro è stato scritto ___ Umberto Eco.', ['da', 'di', 'per'], 'Das Buch wurde von Umberto Eco geschrieben.'],
+      ['La lettera è stata ___ ieri.', ['spedita', 'spedito', 'spediti'], 'Der Brief wurde gestern verschickt.'],
+      ['I biglietti ___ venduti online.', ['vengono', 'venite', 'viene'], 'Die Tickets werden online verkauft.'],
+      ['In Italia ___ molta pasta.', ['si mangia', 'si mangiano', 'mangia'], 'In Italien isst man viel Pasta.'],
+      ['Qui ___ case.', ['si vendono', 'si vende', 'vendono si'], 'Hier werden Häuser verkauft.'],
+      ['La casa è stata costruita ___ mio nonno.', ['da', 'di', 'con'], 'Das Haus wurde von meinem Großvater gebaut.'],
+      ['Le finestre ___ state pulite.', ['sono', 'è', 'hanno'], 'Die Fenster wurden geputzt.'],
+    ],
+  },
+  {
+    id: 'congiuntivo-passato', level: 'B2', title: 'Congiuntivo passato & trapassato',
+    explain: `<p>Nach <i>penso che, credo che, spero che, mi dispiace che …</i> mit Bezug auf die <b>Vergangenheit</b>:</p>
+      <p><b>Congiuntivo passato</b> = abbia/sia + Partizip: <i>Penso che Marco <b>sia</b> già <b>partito</b>.</i> – Ich glaube, Marco ist schon abgereist.</p>
+      <p>Steht der Hauptsatz in der Vergangenheit, kommt der <b>Congiuntivo trapassato</b> = avessi/fossi + Partizip:<br>
+      <i>Pensavo che Anna <b>fosse</b> già <b>arrivata</b>.</i> – Ich dachte, Anna sei schon angekommen.</p>`,
+    exercises: [
+      ['Penso che Marco ___ già partito.', ['sia', 'abbia', 'è'], 'Ich glaube, Marco ist schon abgereist.'],
+      ['Spero che tu ___ dormito bene.', ['abbia', 'sia', 'hai'], 'Ich hoffe, du hast gut geschlafen.'],
+      ['Credo che loro ___ capito tutto.', ['abbiano', 'siano', 'hanno'], 'Ich glaube, sie haben alles verstanden.'],
+      ['Mi dispiace che tu non ___ potuto venire.', ['abbia', 'sia', 'hai'], 'Es tut mir leid, dass du nicht kommen konntest.'],
+      ['Pensavo che Anna ___ già arrivata.', ['fosse', 'sia', 'era'], 'Ich dachte, Anna sei schon angekommen.'],
+      ['Non credo che ___ detto la verità.', ['abbia', 'sia', 'ha'], 'Ich glaube nicht, dass er die Wahrheit gesagt hat.'],
+    ],
+  },
+  {
+    id: 'passato-remoto', level: 'B2', title: 'Passato remoto (erkennen)',
+    explain: `<p>Die <b>„ferne Vergangenheit"</b> – vor allem in Büchern, Geschichte und Märchen, im Süden Italiens auch im Alltag. Für dich ist vor allem wichtig, sie beim <b>Lesen zu erkennen</b>.</p>
+      <table class="conj">
+      <tr><th></th><th>parlare</th><th>credere</th><th>dormire</th></tr>
+      <tr><td>io</td><td>parlai</td><td>credei/credetti</td><td>dormii</td></tr>
+      <tr><td>lui/lei</td><td><b>parlò</b></td><td><b>credé/credette</b></td><td><b>dormì</b></td></tr>
+      <tr><td>loro</td><td>parlarono</td><td>crederono/credettero</td><td>dormirono</td></tr></table>
+      <p>Häufige unregelmäßige Formen (3. Person): <b>fu</b> (war), <b>ebbe</b> (hatte), <b>fece</b>, <b>disse</b>, <b>venne</b>, <b>vide</b>, <b>nacque</b>, <b>scrisse</b>, <b>dipinse</b>.</p>`,
+    exercises: [
+      ['Dante ___ nel 1265.', ['nacque', 'nascé', 'è nascuto'], 'Dante wurde 1265 geboren.'],
+      ["Colombo ___ l'America nel 1492.", ['scoprì', 'scoprò', 'scoprìo'], 'Kolumbus entdeckte 1492 Amerika.'],
+      ["Napoleone ___ a Sant'Elena.", ['morì', 'morò', 'morette'], 'Napoleon starb auf St. Helena.'],
+      ['Garibaldi ___ un grande eroe.', ['fu', 'fece', 'ebbe'], 'Garibaldi war ein großer Held.'],
+      ['Michelangelo ___ la Cappella Sistina.', ['dipinse', 'dipingé', 'dipinto'], 'Michelangelo malte die Sixtinische Kapelle aus.'],
+      ['I Romani ___ molte strade.', ['costruirono', 'costruiscono', 'costruirò'], 'Die Römer bauten viele Straßen.'],
+      ['Quel giorno (io) ___ una lunga lettera.', ['scrissi', 'scrivei', 'scritto'], 'An jenem Tag schrieb ich einen langen Brief.'],
     ],
   },
 ];

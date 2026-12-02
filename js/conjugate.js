@@ -88,6 +88,21 @@ const Conjugator = (() => {
     avere: ['avrò', 'avrai', 'avrà', 'avremo', 'avrete', 'avranno'],
     essere: ['sarò', 'sarai', 'sarà', 'saremo', 'sarete', 'saranno'],
   };
+  // Hilfsverben für weitere zusammengesetzte Zeiten
+  const AUX_IMPF = {
+    avere: ['avevo', 'avevi', 'aveva', 'avevamo', 'avevate', 'avevano'],
+    essere: ['ero', 'eri', 'era', 'eravamo', 'eravate', 'erano'],
+  };
+  const AUX_CONG = {
+    avere: ['abbia', 'abbia', 'abbia', 'abbiamo', 'abbiate', 'abbiano'],
+    essere: ['sia', 'sia', 'sia', 'siamo', 'siate', 'siano'],
+  };
+  const AUX_COND = {
+    avere: ['avrei', 'avresti', 'avrebbe', 'avremmo', 'avreste', 'avrebbero'],
+    essere: ['sarei', 'saresti', 'sarebbe', 'saremmo', 'sareste', 'sarebbero'],
+  };
+  // Zusammengesetzte Zeiten: Hilfsverb-Tabelle je Zeit
+  const COMPOUND = { pp: AUX, futAnt: AUX_FUT, trap: AUX_IMPF, congPass: AUX_CONG, condPass: AUX_COND };
   const STARE = ['sto', 'stai', 'sta', 'stiamo', 'state', 'stanno'];
 
   function it(v, tense) {
@@ -97,10 +112,10 @@ const Conjugator = (() => {
     if (tense === 'ger') {
       // stare + gerundio: sto parlando (reflexiv: mi sto alzando)
       forms = STARE.map(a => [`${a} ${itGerund(v)}`]);
-    } else if (tense === 'pp' || tense === 'futAnt') {
+    } else if (COMPOUND[tense]) {
       const aux = v.aux || (refl ? 'essere' : 'avere');
       const part = itParticiple(v);
-      forms = (tense === 'pp' ? AUX : AUX_FUT)[aux].map((a, p) => {
+      forms = COMPOUND[tense][aux].map((a, p) => {
         if (aux === 'avere') return [`${a} ${part}`];
         // Bei essere passt sich das Partizip an: andato/andata, andati/andate
         const root = part.slice(0, -1);
@@ -150,6 +165,8 @@ const Conjugator = (() => {
       case 'cont': return BE_PRES.map(a => each(a, ing(v)));
       case 'fut': return Array(6).fill([`will ${b}`]);
       case 'goingTo': return BE_PRES.map(a => [`${a} going to ${b}`]);
+      case 'pastPerf': return Array(6).fill(alts(pp(v)).map(f => `had ${f}`));
+      case 'condPerf': return Array(6).fill(alts(pp(v)).map(f => `would have ${f}`));
       case 'perf': return ['have', 'have', 'has', 'have', 'have', 'have'].map(a => each(a, pp(v)));
       case 'forms': return [alts(b === 'be' ? 'was / were' : past(v)), alts(pp(v))];
     }

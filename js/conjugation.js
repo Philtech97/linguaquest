@@ -9,6 +9,8 @@ const Conj = (() => {
       { id: 'ger', name: 'Stare + gerundio', level: 'A2', de: 'Verlaufsform (gerade jetzt)', hint: 'sto parlando – ich spreche gerade',
         note: 'Gerundio: <b>-are → -ando</b>, <b>-ere/-ire → -endo</b>. Unregelmäßig: fare → facendo, dire → dicendo, bere → bevendo.' },
       { id: 'impf', name: 'Imperfetto', level: 'A2', de: 'Vergangenheit (Beschreibung, Gewohnheit)', hint: 'parlavo – ich sprach (immer)' },
+      { id: 'trap', name: 'Trapassato prossimo', level: 'B1', de: 'Vorvergangenheit', hint: 'avevo parlato – ich hatte gesprochen',
+        note: 'Bildung: avevo/ero + Partizip. Mit <b>essere</b> passt sich die Endung an: <b>-o</b> männlich, <b>-a</b> weiblich, <b>-i</b> männlich/gemischt, <b>-e</b> nur weiblich.' },
       { id: 'fut', name: 'Futuro semplice', level: 'B1', de: 'Zukunft', hint: 'parlerò – ich werde sprechen' },
       { id: 'cond', name: 'Condizionale', level: 'B1', de: '„würde"-Form', hint: 'parlerei – ich würde sprechen' },
       { id: 'imp', name: 'Imperativo', level: 'B1', de: 'Befehlsform', hint: 'parla! – sprich!',
@@ -16,7 +18,11 @@ const Conj = (() => {
         note: '<b>Lei</b> ist die Höflichkeitsform (Sie). Verneinung bei <b>tu</b>: non + Infinitiv (<i>non parlare!</i>), sonst non + Form (<i>non parliamo!</i>). Bei reflexiven Verben hängt das Pronomen hinten an: <i>alzati!</i>' },
       { id: 'futAnt', name: 'Futuro anteriore', level: 'B2', de: 'vollendete Zukunft', hint: 'avrò parlato – ich werde gesprochen haben',
         note: 'Bildung: avrò/sarò + Partizip. Mit <b>essere</b> passt sich die Endung an: <b>-o</b> männlich, <b>-a</b> weiblich, <b>-i</b> männlich/gemischt, <b>-e</b> nur weiblich.' },
+      { id: 'condPass', name: 'Condizionale passato', level: 'B2', de: '„hätte … getan“', hint: 'avrei parlato – ich hätte gesprochen',
+        note: 'Bildung: avrei/sarei + Partizip. Mit <b>essere</b> passt sich die Endung an: <b>-o</b> männlich, <b>-a</b> weiblich, <b>-i</b> männlich/gemischt, <b>-e</b> nur weiblich.' },
       { id: 'cong', name: 'Congiuntivo presente', level: 'B2', de: 'Möglichkeitsform nach „che"', hint: 'che io parli – dass ich spreche', pre: 'che' },
+      { id: 'congPass', name: 'Congiuntivo passato', level: 'B2', de: 'Möglichkeitsform Vergangenheit (nach „che“)', hint: 'che io abbia parlato – dass ich gesprochen habe', pre: 'che',
+        note: 'Bildung: abbia/sia + Partizip. Mit <b>essere</b> passt sich die Endung an: <b>-o</b> männlich, <b>-a</b> weiblich, <b>-i</b> männlich/gemischt, <b>-e</b> nur weiblich.' },
       { id: 'congImpf', name: 'Congiuntivo imperfetto', level: 'B2', de: 'Möglichkeitsform Vergangenheit', hint: 'se io parlassi – wenn ich spräche', pre: 'se' },
     ],
     en: [
@@ -26,6 +32,8 @@ const Conj = (() => {
       { id: 'fut', name: 'Future (will)', level: 'A2', de: 'Zukunft (spontan, Vorhersage)', hint: 'I will work – ich werde arbeiten' },
       { id: 'goingTo', name: 'Future (going to)', level: 'A2', de: 'Zukunft (Plan, Absicht)', hint: "I am going to work – ich habe vor zu arbeiten" },
       { id: 'forms', name: 'Unregelmäßige Verben', level: 'A2', de: 'Stammformen', hint: 'go – went – gone', persons: ['Past Simple', 'Past Participle'] },
+      { id: 'pastPerf', name: 'Past Perfect', level: 'B1', de: 'Vorvergangenheit', hint: 'I had worked – ich hatte gearbeitet' },
+      { id: 'condPerf', name: 'Conditional Perfect', level: 'B2', de: '„hätte … getan“', hint: 'I would have worked – ich hätte gearbeitet' },
       { id: 'perf', name: 'Present Perfect', level: 'B1', de: 'Perfekt (bis jetzt)', hint: 'I have worked – ich habe gearbeitet' },
     ],
   };
@@ -43,7 +51,7 @@ const Conj = (() => {
   const card = (lang, v, tense) => st().conj[cardId(lang, v, tense)] || null;
   const personsOf = (lang, tense) => tenseOf(lang, tense).persons || PERSONS[lang];
   // Passato prossimo mit essere: männliche und weibliche Form getrennt abfragen
-  const hasGender = (lang, tense, alts) => lang === 'it' && (tense === 'pp' || tense === 'futAnt') && alts.length === 2;
+  const hasGender = (lang, tense, alts) => lang === 'it' && ['pp', 'futAnt', 'trap', 'congPass', 'condPass'].includes(tense) && alts.length === 2;
   // "sono andato" + "sono andata" -> "sono andato/-a"; sonst Alternativen mit " / "
   const show = alts => (alts.length === 2 && alts[0].slice(0, -1) === alts[1].slice(0, -1)
     ? `${alts[0]}/-${alts[1].slice(-1)}` : alts.join(' / '));
@@ -417,7 +425,7 @@ const Conj = (() => {
         <div class="word" style="justify-content:flex-start">${v.inf} ${speakBtn(v.inf, lang, true)}</div>
         <div class="translation">${v.de} · ${v.level}${aux ? ` · Hilfsverb: ${aux}` : ''}</div>
         ${tenses.map(t => `<h3 class="tense-title">${t.name} <span class="muted small">${t.de}</span></h3>
-          ${tableHtml(lang, v, t.id)}${t.note && ((t.id !== 'pp' && t.id !== 'futAnt') || aux === 'essere') ? `<div class="conj-note">${t.note}</div>` : ''}`).join('')}
+          ${tableHtml(lang, v, t.id)}${t.note && (!['pp', 'futAnt', 'trap', 'congPass', 'condPass'].includes(t.id) || aux === 'essere') ? `<div class="conj-note">${t.note}</div>` : ''}`).join('')}
       </div>`;
     el.onclick = e => { if (e.target === el) close(); };
     document.body.appendChild(el);

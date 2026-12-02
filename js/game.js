@@ -61,6 +61,7 @@ const Game = (() => {
     { id: 'irregular', icon: '🦄', name: 'Unregelmäßig? Na und!', desc: '20 unregelmäßige englische Verben sicher', test: s => Object.entries(s.conj || {}).filter(([k, c]) => k.startsWith('conj:en:') && k.endsWith(':forms') && c.box >= 4).length >= 20 },
     { id: 'path1',     icon: '🧭', name: 'Auf dem Weg',       desc: '10 Schritte im Lernpfad geschafft', test: s => Object.entries(s.path || {}).some(([k, v]) => k.endsWith(':doneCount') && v >= 10) },
     { id: 'pathA2',    icon: '🎒', name: 'Grundlagen sitzen', desc: 'Abschlusstest A2 bestanden', test: s => Object.entries(s.path || {}).some(([k, v]) => k.endsWith(':A2') && v === true) },
+    { id: 'pathB1',    icon: '🎯', name: 'Ziel erreicht',     desc: 'Abschlusstest B1 bestanden', test: s => Object.entries(s.path || {}).some(([k, v]) => k.endsWith(':B1') && v === true) },
     { id: 'pathB2',    icon: '🏔️', name: 'Gipfel erreicht',   desc: 'Abschlusstest B2 bestanden', test: s => Object.entries(s.path || {}).some(([k, v]) => k.endsWith(':B2') && v === true) },
     { id: 'texts4',    icon: '🎧', name: 'Gut zugehört',      desc: '4 Texte verstanden', test: s => Object.values(s.texts || {}).filter(p => p >= 75).length >= 4 },
     { id: 'build50',   icon: '🧩', name: 'Satzbaumeister',    desc: '50 Sätze richtig gebaut', test: s => (s.stats.buildCorrect || 0) >= 50 },

@@ -162,7 +162,7 @@ const Path = (() => {
     const pct = Math.round((o.doneCount / o.steps.length) * 100);
     return `
       <div class="card path-card">
-        <div class="path-meta"><span>🧭 Dein Lernpfad · Niveau <b>${step.level}</b></span><span>${pct} %</span></div>
+        <div class="path-meta"><span>🧭 Dein Lernpfad · Niveau <b>${step.level}</b>${step.level === 'B2' ? ' · ⭐ Bonus' : ''}</span><span>${pct} %</span></div>
         <div class="path-step-title">${step.icon} ${step.title}</div>
         <p class="muted">${step.sub}</p>
         ${stepProgressBar(lang, step)}
@@ -185,7 +185,7 @@ const Path = (() => {
     return `
       <div class="card">
         <h2>🧭 Lernpfad ${langName(lang)}</h2>
-        <p class="muted">Schritt für Schritt von A1 bis B2: Wortschatz, Grammatik und Verben bauen aufeinander auf.
+        <p class="muted">Schritt für Schritt von A1 bis B2: Wortschatz, Grammatik und Verben bauen aufeinander auf. <b>B1 ist das Ziel</b> für eine normale Verständigung, B2 ist dein Bonus.
           Der nächste Schritt öffnet sich, sobald der vorige geschafft ist. Kannst du ein Niveau schon,
           mach gleich den <b>Abschlusstest</b> und überspring es.</p>
         <div class="stack"><div class="mastered" style="width:${(o.doneCount / o.steps.length) * 100}%"></div></div>
@@ -195,7 +195,7 @@ const Path = (() => {
         const idx = o.steps.map((s, i) => i).filter(i => o.steps[i].level === lv);
         const done = idx.filter(i => o.doneFlags[i]).length;
         return `<details class="card path-level" ${lv === curLevel ? 'open' : ''}>
-          <summary><span class="badge-lv">${lv}</span> <b>Niveau ${lv}</b>
+          <summary><span class="badge-lv">${lv}</span> <b>Niveau ${lv}${lv === 'B2' ? ' · ⭐ Bonus' : lv === 'B1' ? ' · 🎯 Ziel' : ''}</b>
             <span class="muted small">${levelPassed(lang, lv) ? '✅ bestanden' : `${done}/${idx.length}`}</span></summary>
           <div class="path-nodes">
             ${idx.map(i => {
@@ -303,7 +303,7 @@ const Path = (() => {
           <h2>${passed ? `🎉 Niveau ${lv} geschafft!` : '💪 Noch nicht ganz'}</h2>
           <div class="big-num">${pct} %</div>
           <p class="muted">${correct} von ${quiz.length} richtig${passed ? ' · +50 XP' : ` · ${CHECK_PASS * 100} % brauchst du`}</p>
-          <p>${passed ? (li < L.length - 1 ? `Weiter geht's mit <b>${L[li + 1]}</b>!` : 'Du hast den ganzen Lernpfad geschafft! 🏆')
+          <p>${passed ? (lv === 'B1' ? '🎯 Ziel erreicht: Damit kannst du dich normal verständigen! B2 ist ab jetzt dein Bonus.' : li < L.length - 1 ? `Weiter geht's mit <b>${L[li + 1]}</b>!` : 'Du hast den ganzen Lernpfad geschafft! 🏆')
             : 'Mach noch ein paar Schritte im Lernpfad und versuch es dann nochmal.'}</p>
           <div class="grid" style="margin-top:16px">
             <button class="btn" id="toPath">Zum Lernpfad</button>
